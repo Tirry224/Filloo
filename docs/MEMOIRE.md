@@ -118,7 +118,10 @@ mis à jour et raccourci ; l'ancienne version se relit par
   échec depuis le 2026-11-09, tous à « Secrets présents » — au moins un
   des huit secrets GitHub manque. Le contrôle nomme désormais ceux qui
   manquent. Tant qu'un lancement n'a pas réussi, il n'y a AUCUNE copie
-  hors de Supabase, ni de la base ni des photos.
+  hors de Supabase, ni de la base ni des photos. Le dépôt n'a qu'un
+  secret (`SUPABASE_ACCESS_TOKEN`) : les huit n'ont jamais été créés.
+  **Workflow mis en PAUSE le 2026-12-14** à la demande du porteur du
+  projet (Actions → Sauvegarde → « Enable workflow » pour le reprendre).
 - **« Mot de passe oublié » n'est pas prouvé.** Le modèle d'email
   « Reset Password » doit porter
   `{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery`.
@@ -745,7 +748,11 @@ s'écrit pas en TypeScript.
 
 <!-- DEBUT HISTORIQUE — généré par `npm run memoire`, ne pas éditer à la main -->
 
-487 commits, du plus récent au plus ancien.
+488 commits, du plus récent au plus ancien.
+
+### 2026-12-14
+
+- `a31f509` Sauvegarde : nommer le secret qui manque au lieu de « un secret manque »
 
 ### 2026-11-18
 
