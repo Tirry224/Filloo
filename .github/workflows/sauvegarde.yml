@@ -70,18 +70,25 @@ jobs:
 
       - name: Secrets présents
         env:
-          A: ${{ secrets.SUPABASE_DB_URL }}
-          B: ${{ secrets.SUPABASE_S3_ACCESS_KEY }}
-          C: ${{ secrets.SUPABASE_S3_SECRET_KEY }}
-          D: ${{ secrets.R2_ACCOUNT_ID }}
-          E: ${{ secrets.R2_ACCESS_KEY }}
-          F: ${{ secrets.R2_SECRET_KEY }}
-          G: ${{ secrets.R2_BUCKET }}
-          H: ${{ secrets.SAUVEGARDE_CLE_PUBLIQUE }}
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_S3_ACCESS_KEY: ${{ secrets.SUPABASE_S3_ACCESS_KEY }}
+          SUPABASE_S3_SECRET_KEY: ${{ secrets.SUPABASE_S3_SECRET_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY: ${{ secrets.R2_ACCESS_KEY }}
+          R2_SECRET_KEY: ${{ secrets.R2_SECRET_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          SAUVEGARDE_CLE_PUBLIQUE: ${{ secrets.SAUVEGARDE_CLE_PUBLIQUE }}
         run: |
-          manque=0
-          for v in A B C D E F G H; do [ -n "${!v}" ] || manque=1; done
-          if [ "$manque" = 1 ]; then echo "::error::Un secret manque : voir l'en-tête de ce fichier."; exit 1; fi
+          # Nommer CHAQUE secret absent (son nom seulement, jamais sa valeur) :
+          # du 2026-11-09 au 2026-12-14, 36 échecs ont dit « un secret
+          # manque » sans dire lequel.
+          manque=""
+          for v in SUPABASE_DB_URL SUPABASE_S3_ACCESS_KEY SUPABASE_S3_SECRET_KEY \
+                   R2_ACCOUNT_ID R2_ACCESS_KEY R2_SECRET_KEY R2_BUCKET SAUVEGARDE_CLE_PUBLIQUE; do
+            if [ -z "${!v}" ]; then echo "::error::Secret absent ou vide : $v"; manque="$manque $v"; fi
+          done
+          if [ -n "$manque" ]; then echo "::error::À créer dans Settings → Secrets and variables → Actions :$manque"; exit 1; fi
+          echo "Les 8 secrets sont présents."
 
       - name: 1. Copier la base
         run: scripts/sauvegarde/copier-base.sh copie
